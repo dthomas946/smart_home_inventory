@@ -41,6 +41,10 @@ export const DeviceCategory = {
   fan: 'fan',
   air_handling_unit: 'air_handling_unit',
   meter: 'meter',
+  tool: 'tool',
+  lawn_garden: 'lawn_garden',
+  household: 'household',
+  vehicle: 'vehicle',
   other: 'other'
 } as const
 
@@ -51,6 +55,7 @@ export const AttachmentKind = {
   manual: 'manual',
   image: 'image',
   invoice: 'invoice',
+  warranty: 'warranty',
   diagram: 'diagram',
   plan: 'plan',
   other: 'other'

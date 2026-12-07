@@ -31,15 +31,49 @@ export const DEVICE_CATEGORIES = [
   'fan',
   'air_handling_unit',
   'meter',
+  'tool',
+  'lawn_garden',
+  'household',
+  'vehicle',
   'other',
 ] as const;
 export const DeviceCategorySchema = z.enum(DEVICE_CATEGORIES);
 export type DeviceCategory = z.infer<typeof DeviceCategorySchema>;
 
+/** Categories for things that aren't part of the smart home — tools, yard
+ *  equipment, household goods. New items in these categories start with
+ *  Home Assistant linking and the Network map switched off. */
+export const GENERAL_ITEM_CATEGORIES: readonly DeviceCategory[] = [
+  'tool',
+  'lawn_garden',
+  'household',
+  'vehicle',
+];
+const CATEGORY_LABELS: Partial<Record<DeviceCategory, string>> = {
+  switch_actor: 'Switch actor',
+  junction_box: 'Junction box',
+  wall_switch: 'Wall switch',
+  water_heater: 'Water heater',
+  air_handling_unit: 'HVAC / air handler',
+  tool: 'Tool',
+  lawn_garden: 'Lawn & garden',
+  household: 'Household item',
+  vehicle: 'Vehicle / ride-on',
+};
+/** Human-readable category name ("lawn_garden" → "Lawn & garden"). */
+export function categoryLabel(c: DeviceCategory | null | undefined): string {
+  if (!c) return '';
+  return CATEGORY_LABELS[c] ?? c.charAt(0).toUpperCase() + c.slice(1).replace(/_/g, ' ');
+}
+
+export const isGeneralItemCategory = (c: DeviceCategory | null | undefined): boolean =>
+  !!c && GENERAL_ITEM_CATEGORIES.includes(c);
+
 export const ATTACHMENT_KINDS = [
   'manual',
   'image',
   'invoice',
+  'warranty',
   'diagram',
   'plan',
   'other',

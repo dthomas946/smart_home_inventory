@@ -13,8 +13,15 @@ import {
   DeviceQueryDto,
   DeviceStatus,
   EntitySource,
+  isGeneralItemCategory,
   UpdateDeviceDto,
 } from '@smart-home-inventory/shared';
+
+function startOfToday(): Date {
+  const d = new Date();
+  d.setUTCHours(0, 0, 0, 0);
+  return d;
+}
 import { PrismaService } from '../prisma/prisma.service';
 import { FALLBACK_CURRENCY, HaLocaleService } from '../ha/ha-locale.service';
 import { computeDuplicates } from './device-duplicates';
@@ -67,6 +74,12 @@ export function toDeviceDto(
     purchaseCurrency: d.purchaseCurrency,
     purchasedFrom: d.purchasedFrom,
     productUrl: d.productUrl,
+    manualUrl: d.manualUrl,
+    location: d.location,
+    warrantyExpires: d.warrantyExpires?.toISOString() ?? null,
+    warrantyUrl: d.warrantyUrl,
+    haLinked: d.haLinked,
+    onNetworkMap: d.onNetworkMap,
     notes: d.notes,
     status: d.status as DeviceStatus,
     areaId: d.areaId,
@@ -103,9 +116,12 @@ export class DevicesService {
     private readonly locale: HaLocaleService
   ) {}
 
-  /** Duplicate hints across the whole table — small enough to compute per request. */
+  /** Duplicate hints across the whole table — small enough to compute per request.
+   *  Items not linked to Home Assistant (tools, a lawnmower) take no part:
+   *  "Drill" in the garage is not a copy of anything HA knows about. */
   private async duplicatesMap(): Promise<Map<string, DuplicateHintDto[]>> {
     const all = await this.prisma.device.findMany({
+      where: { haLinked: true },
       select: { id: true, name: true, haIntegrations: true, haMacs: true, source: true },
     });
     return computeDuplicates(all);
@@ -118,6 +134,16 @@ export class DevicesService {
         ...(query.status ? { status: query.status } : {}),
         ...(query.category ? { category: query.category } : {}),
         ...(query.source ? { source: query.source } : {}),
+        ...(query.general === '1' ? { onNetworkMap: false } : {}),
+        ...(query.general === '0' ? { onNetworkMap: true } : {}),
+        ...(query.warrantyWithinDays !== undefined
+          ? {
+              warrantyExpires: {
+                gte: startOfToday(),
+                lte: new Date(startOfToday().getTime() + query.warrantyWithinDays * 86_400_000),
+              },
+            }
+          : {}),
         ...(query.integration ? { haIntegrations: { contains: query.integration } } : {}),
         ...(query.connectionType
           ? {
@@ -142,6 +168,8 @@ export class DevicesService {
                 { brand: { contains: query.q } },
                 { model: { contains: query.q } },
                 { serialNumber: { contains: query.q } },
+                { location: { contains: query.q } },
+                { purchasedFrom: { contains: query.q } },
               ],
             }
           : {}),
@@ -191,6 +219,11 @@ export class DevicesService {
       'purchaseCurrency',
       'purchasedFrom',
       'productUrl',
+      'manualUrl',
+      'location',
+      'warrantyUrl',
+      'haLinked',
+      'onNetworkMap',
       'notes',
       'status',
       'haDeviceId',
@@ -202,6 +235,9 @@ export class DevicesService {
     }
     if (dto.purchaseDate !== undefined) {
       data.purchaseDate = dto.purchaseDate ? new Date(dto.purchaseDate) : null;
+    }
+    if (dto.warrantyExpires !== undefined) {
+      data.warrantyExpires = dto.warrantyExpires ? new Date(dto.warrantyExpires) : null;
     }
     if (dto.areaId !== undefined) {
       data.area = dto.areaId ? { connect: { id: dto.areaId } } : { disconnect: true };
@@ -255,6 +291,14 @@ export class DevicesService {
       purchaseCurrency: dto.purchaseCurrency ?? FALLBACK_CURRENCY,
       purchasedFrom: dto.purchasedFrom ?? null,
       productUrl: dto.productUrl ?? null,
+      manualUrl: dto.manualUrl ?? null,
+      location: dto.location ?? null,
+      warrantyExpires: dto.warrantyExpires ? new Date(dto.warrantyExpires) : null,
+      warrantyUrl: dto.warrantyUrl ?? null,
+      // General items (tools, yard equipment…) default to off; everything
+      // else keeps today's behaviour.
+      haLinked: dto.haLinked ?? !isGeneralItemCategory(dto.category),
+      onNetworkMap: dto.onNetworkMap ?? !isGeneralItemCategory(dto.category),
       notes: dto.notes ?? null,
       status: dto.status,
       haDeviceId: dto.haDeviceId ?? null,

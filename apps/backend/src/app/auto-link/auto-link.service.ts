@@ -216,7 +216,10 @@ export class AutoLinkService {
   /** Everything the Network page needs in one call. */
   async graph(): Promise<NetworkGraphDto> {
     const [devices, connections, types] = await Promise.all([
+      // General items (a drill, the lawnmower) stay off the map; links to
+      // them are dropped below so no edge points at a missing node.
       this.prisma.device.findMany({
+        where: { onNetworkMap: true },
         select: {
           id: true,
           name: true,
@@ -241,7 +244,9 @@ export class AutoLinkService {
       }),
       this.connectionTypes.list(),
     ]);
-    const controllers = new Set(connections.map((c) => c.fromDeviceId));
+    const onMap = new Set(devices.map((d) => d.id));
+    const visible = connections.filter((c) => onMap.has(c.fromDeviceId) && onMap.has(c.toDeviceId));
+    const controllers = new Set(visible.map((c) => c.fromDeviceId));
     return {
       nodes: devices.map((d) => ({
         id: d.id,
@@ -254,7 +259,7 @@ export class AutoLinkService {
         source: d.source as 'manual' | 'ha',
         isController: controllers.has(d.id),
       })),
-      edges: connections.map((c) => ({
+      edges: visible.map((c) => ({
         id: c.id,
         type: c.type as NetworkGraphDto['edges'][number]['type'],
         fromDeviceId: c.fromDeviceId,
@@ -309,7 +314,10 @@ export class AutoLinkService {
     }
 
     const [localDevices, existing, ruleRows, suppressions, types] = await Promise.all([
+      // Only devices linked to HA and shown on the map take part: general
+      // items never get auto-created links, and any they had are removed.
       this.prisma.device.findMany({
+        where: { haLinked: true, onNetworkMap: true },
         select: { id: true, name: true, haDeviceId: true, category: true },
       }),
       this.prisma.connection.findMany({

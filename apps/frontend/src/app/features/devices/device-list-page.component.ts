@@ -16,6 +16,7 @@ import {
   DeviceQueryDto,
   DeviceStatus,
   EntitySource,
+  categoryLabel,
 } from '@smart-home-inventory/shared';
 import { mdiBookOpenVariant, mdiDelete, mdiDevices, mdiPlus } from '@mdi/js';
 import { AreasApi, ConnectionsApi, DevicesApi, HaApi } from '../../core/api/api.services';
@@ -29,13 +30,14 @@ import { EmptyStateComponent } from '../../shared/ui/empty-state.component';
 import { DeviceThumbComponent } from '../../shared/ui/device-thumb.component';
 import { SourceBadgeComponent } from '../../shared/ui/source-badge.component';
 
-type SourceFilter = EntitySource | 'all';
+/** `items` = general items (tools, yard equipment…) — anything kept off the Network map. */
+type SourceFilter = EntitySource | 'all' | 'items';
 const SOURCE_PREF_KEY = 'shi.devices.source';
 
 function readSourcePref(): SourceFilter {
   try {
     const v = localStorage.getItem(SOURCE_PREF_KEY);
-    return v === 'manual' || v === 'ha' || v === 'all' ? v : 'manual';
+    return v === 'manual' || v === 'ha' || v === 'all' || v === 'items' ? v : 'manual';
   } catch {
     return 'manual';
   }
@@ -61,10 +63,27 @@ function writeSourcePref(v: SourceFilter): void {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="header">
-      <h1>Devices</h1>
-      <a class="btn" routerLink="/devices/new" (click)="rememberNew()">
-        <app-icon [path]="icons.plus" [size]="18" /> New device
-      </a>
+      <h1>{{ sourceFilter() === 'items' ? 'Tools & items' : 'Devices' }}</h1>
+      <div class="new-actions">
+        <a
+          class="btn"
+          [class.secondary]="sourceFilter() !== 'items'"
+          routerLink="/devices/new"
+          [queryParams]="{ general: 1 }"
+          (click)="rememberNew()"
+          title="A tool, lawnmower or anything else with a manual or warranty — kept off the Network map and out of Home Assistant"
+        >
+          <app-icon [path]="icons.plus" [size]="18" /> New item
+        </a>
+        <a
+          class="btn"
+          [class.secondary]="sourceFilter() === 'items'"
+          routerLink="/devices/new"
+          (click)="rememberNew()"
+        >
+          <app-icon [path]="icons.plus" [size]="18" /> New device
+        </a>
+      </div>
     </div>
 
     <div class="filters card">
@@ -101,6 +120,15 @@ function writeSourcePref(v: SourceFilter): void {
           }
         </select>
       }
+      <button
+        type="button"
+        class="dup-toggle"
+        [class.active]="query().warrantyWithinDays !== undefined"
+        (click)="setFilter('warrantyWithinDays', query().warrantyWithinDays !== undefined ? '' : '90')"
+        title="Show only items whose warranty ends in the next 90 days"
+      >
+        Warranty ending soon
+      </button>
       @if (duplicateTotal() > 0) {
         <button
           type="button"
@@ -115,7 +143,7 @@ function writeSourcePref(v: SourceFilter): void {
       <select class="text" [value]="query().category ?? ''" (change)="setFilter('category', $any($event.target).value)">
         <option value="">All categories</option>
         @for (cat of categories; track cat) {
-          <option [value]="cat">{{ cat }}</option>
+          <option [value]="cat">{{ categoryLabel(cat) }}</option>
         }
       </select>
       <select class="text" [value]="query().status ?? ''" (change)="setFilter('status', $any($event.target).value)">
@@ -173,13 +201,21 @@ function writeSourcePref(v: SourceFilter): void {
                 @if (device.haOrphaned) {
                   <span class="warn" title="No longer in Home Assistant">⚠</span>
                 }
+                @if (warrantyBadge(device); as w) {
+                  <span class="warranty-badge" [class.expired]="w.expired" [title]="w.title">{{ w.label }}</span>
+                }
                 @if (device.duplicates.length) {
                   <span class="dup-badge" [title]="dupTitle(device)">
                     {{ device.duplicates[0].reason === 'mac' ? 'duplicate' : 'possible duplicate' }}
                   </span>
                 }
               </td>
-              <td class="muted">{{ device.areaName ?? '—' }}</td>
+              <td class="muted">
+                {{ device.areaName ?? '—' }}
+                @if (device.location) {
+                  <div class="small-loc">{{ device.location }}</div>
+                }
+              </td>
               <td class="muted">{{ device.brand ?? device.manufacturer }} {{ device.model }}</td>
               <td class="int-cell">
                 @for (i of device.integrations; track i) {
@@ -190,7 +226,18 @@ function writeSourcePref(v: SourceFilter): void {
               </td>
               <td class="muted mono">{{ device.serialNumber ?? '—' }}</td>
               <td class="docs-cell">
-                @if (device.manualCount > 0) {
+                @if (device.manualCount === 0 && device.manualUrl) {
+                  <a
+                    class="doc-badge has"
+                    [href]="device.manualUrl"
+                    target="_blank"
+                    rel="noopener"
+                    title="Open the manual link"
+                    (click)="$event.stopPropagation()"
+                  >
+                    <app-icon [path]="icons.manual" [size]="14" /> link
+                  </a>
+                } @else if (device.manualCount > 0) {
                   <span
                     class="doc-badge has"
                     [title]="device.manualCount + (device.manualCount === 1 ? ' manual attached' : ' manuals attached')"
@@ -237,9 +284,11 @@ function writeSourcePref(v: SourceFilter): void {
       <app-empty-state
         [icon]="icons.devices"
         [message]="
-          sourceFilter() === 'manual' && !query().q && !query().areaId && !query().category
-            ? 'No equipment yet — use New device, then Take photo to scan a rating label'
-            : 'No devices match'
+          sourceFilter() === 'items' && !query().q && !query().areaId && !query().category
+            ? 'No tools or items yet — use New item to add one (Take photo reads the rating label)'
+            : sourceFilter() === 'manual' && !query().q && !query().areaId && !query().category
+              ? 'No equipment yet — use New device, then Take photo to scan a rating label'
+              : 'No devices match'
         "
       />
     }
@@ -394,6 +443,26 @@ function writeSourcePref(v: SourceFilter): void {
       color: var(--primary-text-color);
       font-weight: 600;
     }
+    .new-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .warranty-badge {
+      margin-left: 6px;
+      font-size: 11px;
+      padding: 1px 6px;
+      border-radius: 8px;
+      background: color-mix(in srgb, var(--primary-color) 18%, transparent);
+      cursor: help;
+    }
+    .warranty-badge.expired {
+      background: color-mix(in srgb, var(--secondary-text-color) 18%, transparent);
+      color: var(--secondary-text-color);
+    }
+    .small-loc {
+      font-size: 11px;
+    }
     .row-actions {
       text-align: right;
       white-space: nowrap;
@@ -471,8 +540,21 @@ export class DeviceListPageComponent implements OnInit {
   }> = [
     { value: 'manual', label: 'Equipment', hint: 'Devices you added yourself' },
     { value: 'ha', label: 'Smart home', hint: 'Devices synced from Home Assistant' },
+    { value: 'items', label: 'Tools & items', hint: 'Tools, yard equipment and other things kept off the Network map' },
     { value: 'all', label: 'All', hint: 'Everything' },
   ];
+  protected readonly categoryLabel = categoryLabel;
+
+  /** "warranty 45d" while it runs out within 90 days; "warranty ended" once past. */
+  protected warrantyBadge(d: DeviceDto): { label: string; title: string; expired: boolean } | null {
+    if (!d.warrantyExpires) return null;
+    const end = new Date(d.warrantyExpires);
+    const days = Math.ceil((end.getTime() - Date.now()) / 86_400_000);
+    const date = end.toISOString().slice(0, 10);
+    if (days < 0) return { label: 'warranty ended', title: `Warranty ended ${date}`, expired: true };
+    if (days <= 90) return { label: `warranty ${days}d`, title: `Warranty ends ${date}`, expired: false };
+    return null;
+  }
   protected readonly sourceFilter = signal<SourceFilter>('manual');
   protected readonly integrationOptions = signal<Array<{ key: string; count: number }>>([]);
   protected readonly duplicateTotal = signal(0);
@@ -491,7 +573,11 @@ export class DeviceListPageComponent implements OnInit {
         status: (params.get('status') as DeviceStatus | null) ?? undefined,
         category: (params.get('category') as DeviceCategory | null) ?? undefined,
         capability: params.get('capability') ?? undefined,
-        source: source === 'all' ? undefined : (source as EntitySource),
+        source: source === 'all' || source === 'items' ? undefined : (source as EntitySource),
+        general: source === 'items' ? '1' : undefined,
+        warrantyWithinDays: params.get('warrantyWithinDays')
+          ? Number(params.get('warrantyWithinDays'))
+          : undefined,
         integration: params.get('integration') ?? undefined,
         duplicates: params.get('duplicates') ? '1' : undefined,
         connectionType: params.get('connectionType') ?? undefined,
@@ -601,7 +687,7 @@ export class DeviceListPageComponent implements OnInit {
     });
   }
 
-  protected setFilter(key: keyof DeviceQueryDto, value: string): void {
+  protected setFilter(key: keyof DeviceQueryDto | 'source', value: string): void {
     this.router.navigate([], {
       relativeTo: this.route,
       queryParams: { [key]: value || null },

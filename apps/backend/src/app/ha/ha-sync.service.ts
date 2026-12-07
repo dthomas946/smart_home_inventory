@@ -64,7 +64,7 @@ export class HaSyncService implements OnModuleInit, OnModuleDestroy {
   ): Promise<void> {
     const byHaId = new Map(remoteDevices.map((d) => [d.id, d]));
     const locals = await this.prisma.device.findMany({
-      where: { haDeviceId: { not: null } },
+      where: { haDeviceId: { not: null }, haLinked: true },
       select: { id: true, haDeviceId: true, haIntegrations: true, haMacs: true },
     });
     let changed = 0;
@@ -204,8 +204,13 @@ export class HaSyncService implements OnModuleInit, OnModuleDestroy {
           haName: true,
           haAreaIdAtSync: true,
           haOrphaned: true,
+          haLinked: true,
         },
       });
+      // Devices you unlinked from Home Assistant still take part in the
+      // match (so sync doesn't re-create them as new devices), but nothing
+      // is written to them: no renames, area moves or orphan flags.
+      const unlinked = new Set(localDevices.filter((d) => !d.haLinked).map((d) => d.id));
 
       const merge = mergeRegistry(
         { floors: localFloors, areas: localAreas, devices: localDevices },
@@ -281,6 +286,7 @@ export class HaSyncService implements OnModuleInit, OnModuleDestroy {
           },
         });
       }
+      merge.deviceUpdates = merge.deviceUpdates.filter((op) => !unlinked.has(op.id));
       for (const op of merge.deviceUpdates) {
         await tx.device.update({
           where: { id: op.id },

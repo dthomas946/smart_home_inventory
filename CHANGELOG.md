@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.11.0
+
+- **Tools & items.** Track anything you own that has a manual or a warranty (power tools, the lawnmower, household goods), not just smart devices.
+  - New fields: **Kept at** (where it lives within the area), **User manual link**, **Warranty ends** and **Warranty link**, next to the existing model, serial, website and purchase date / place / price. Manual and warranty PDFs or photos can be attached (new attachment kind *warranty*).
+  - New categories: **Tool**, **Lawn & garden**, **Household item**, **Vehicle / ride-on**. The category dropdown is grouped and readable.
+  - Devices → **Tools & items** lists them. **New item** starts a tool, and **Warranty ending soon** shows what runs out in the next 90 days. The list flags warranties ending within 90 days or already ended. Search also matches *Kept at* and *Purchased from*.
+- **Two boxes on every device, under "Smart home":**
+  - **Link with Home Assistant**: when unticked, Home Assistant sync leaves the device alone (no renames or area moves), and auto-link, live mesh routes and duplicate hints ignore it. *Note: the add-on only reads Home Assistant and never creates entities there, so nothing is ever added to HA for an item either way.*
+  - **Show on the Network map**: when unticked, the device and any link to it stay off the map. Auto-link makes no links for it (and removes old ones on the next run). Your saved map layout is untouched.
+  - Both start **off** for new tools/equipment and **on** for everything else. Every existing device keeps both on, so nothing changes until you untick them.
+- Scan label recognises mowers, trimmers, blowers, saws, drills and the like. Resources gives tools generic parts searches and adds a warranty-registration search for every device.
+
 ## 0.10.1
 
 - Matter registry results now split brand from manufacturer when the product was certified by an OEM: "Onvis Smart Plug S4" registered by ChampOn fills brand **Onvis**, manufacturer **ChampOn**.

@@ -77,6 +77,9 @@ Extract exactly what is printed. Rules:
 Use null when a field is not visible. Never invent values.`;
 
 const CATEGORY_HINTS: Array<[RegExp, DeviceCategory]> = [
+  // General items first: "lawn mower" must not fall through to pump/fan/meter.
+  [/lawn ?mower|mower|trimmer|edger|leaf blower|chain ?saw|hedge|tiller|snow ?blower|pressure washer|log splitter|chipper/i, 'lawn_garden'],
+  [/drill|impact driver|screwdriver|wrench|\bsaw\b|sander|grinder|router\b.*(wood|plunge)|nailer|air compressor|welder|multi.?tool|jigsaw|planer|lathe/i, 'tool'],
   [/thermostat/i, 'thermostat'],
   [/water heater|boiler/i, 'water_heater'],
   [/heat pump|air conditioner|condens|furnace|air handler|hvac|mini.?split|evaporator/i, 'air_handling_unit'],

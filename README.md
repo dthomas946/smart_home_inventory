@@ -62,6 +62,12 @@ On top of the original (see [CHANGELOG.md](CHANGELOG.md) for detail):
 - **Utilities**: Electrical, Gas, Water, Phone, Internet and Solar — each
   with its own map, hand-drawn plans and service-provider contacts; breaker,
   amps and area served on electrical circuits
+- **Tools & items**: keep anything with a manual or warranty (a drill, the
+  lawnmower, the fridge) next to your smart home: model, serial, website,
+  where and when you bought it, where it's kept, manual and warranty links
+  and an end date. Per-item boxes keep it out of Home Assistant features
+  and off the Network map. (The add-on only reads Home Assistant; it never
+  creates entities there.)
 - Physical-devices-only exclusions, duplicate hints, HA defaults (currency,
   country → wire colours and power types), region settings
 

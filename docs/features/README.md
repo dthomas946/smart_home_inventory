@@ -6,6 +6,7 @@ and the decisions you cannot read out of a single file.
 
 - [Areas](areas.md)
 - [Devices](devices.md)
+- [Tools & items (general inventory)](general-items.md)
 - [Attachments](attachments.md)
 - [Manual lookup & resource links](manual-lookup.md)
 - [Label scan (Ollama vision)](label-scan.md)

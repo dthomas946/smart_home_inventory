@@ -243,7 +243,7 @@ export class AttachmentViewPageComponent implements OnInit {
   protected iconFor(a: AttachmentDto): string {
     if (a.mimeType === 'application/pdf') return mdiFilePdfBox;
     if (a.mimeType.startsWith('image/')) return mdiImageOutline;
-    if (a.kind === 'invoice') return mdiReceiptTextOutline;
+    if (a.kind === 'invoice' || a.kind === 'warranty') return mdiReceiptTextOutline;
     return mdiFileDocumentOutline;
   }
 

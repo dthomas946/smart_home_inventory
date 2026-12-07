@@ -43,7 +43,17 @@ const PARTS_CATEGORIES: ReadonlySet<DeviceCategory> = new Set<DeviceCategory>([
   'air_handling_unit',
   'pump',
   'valve',
+  'lawn_garden',
   'other',
+]);
+
+/** General items (tools, household goods, vehicles): the appliance parts
+ *  houses don't carry them, so these get plain parts web searches instead. */
+const GENERIC_PARTS_CATEGORIES: ReadonlySet<DeviceCategory> = new Set<DeviceCategory>([
+  'tool',
+  'lawn_garden',
+  'household',
+  'vehicle',
 ]);
 
 function clean(value: string | null | undefined): string {
@@ -106,7 +116,8 @@ export function buildResourceLinks(input: ResourceLinkInput): ResourceLink[] {
   // --- Parts ---------------------------------------------------------------
   const partsRelevant = !input.category || PARTS_CATEGORIES.has(input.category);
   const us = (input.region ?? 'us') === 'us';
-  if (model && partsRelevant && !us) {
+  const genericParts = !!input.category && GENERIC_PARTS_CATEGORIES.has(input.category);
+  if (model && ((partsRelevant && !us) || genericParts)) {
     links.push(
       {
         group: 'parts',
@@ -120,7 +131,7 @@ export function buildResourceLinks(input: ResourceLinkInput): ResourceLink[] {
       }
     );
   }
-  if (model && partsRelevant && us) {
+  if (model && partsRelevant && us && !(genericParts && input.category !== 'lawn_garden')) {
     links.push(
       {
         group: 'parts',
@@ -151,6 +162,11 @@ export function buildResourceLinks(input: ResourceLinkInput): ResourceLink[] {
       group: 'support',
       label: `${manufacturer} support`,
       url: `https://duckduckgo.com/?q=${q(manufacturer, 'support', model)}`,
+    });
+    links.push({
+      group: 'support',
+      label: 'Warranty & product registration',
+      url: `https://duckduckgo.com/?q=${q(manufacturer, model, 'warranty registration')}`,
     });
     if (model && us) {
       links.push({

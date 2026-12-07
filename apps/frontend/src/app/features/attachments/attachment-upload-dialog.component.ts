@@ -105,6 +105,7 @@ export class AttachmentUploadDialogComponent {
       case 'plan':
         return 'image/*';
       case 'invoice':
+      case 'warranty':
         return 'application/pdf,.pdf,image/*';
       default:
         return '*/*';

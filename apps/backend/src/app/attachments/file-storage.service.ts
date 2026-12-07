@@ -21,6 +21,7 @@ const KIND_MIME_ALLOWLIST: Record<AttachmentKind, RegExp> = {
   manual: /^application\/pdf$/,
   image: /^image\//,
   invoice: /^(application\/pdf|image\/)/,
+  warranty: /^(application\/pdf|image\/)/,
   diagram: /^(image\/|application\/pdf|text\/)/,
   plan: /^image\//,
   other: /./,

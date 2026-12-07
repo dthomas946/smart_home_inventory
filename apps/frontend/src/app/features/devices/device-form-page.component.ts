@@ -18,6 +18,9 @@ import {
   DEVICE_STATUSES,
   DeviceCategory,
   DeviceDetailDto,
+  GENERAL_ITEM_CATEGORIES,
+  categoryLabel,
+  isGeneralItemCategory,
   LabelScanResultDto,
 } from '@smart-home-inventory/shared';
 import { mdiCameraOutline, mdiClose, mdiUploadOutline } from '@mdi/js';
@@ -62,7 +65,7 @@ async function downscaleImage(file: File, maxEdge: number): Promise<File> {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="page-head">
-      <h1>{{ deviceId() ? 'Edit device' : 'New device' }}</h1>
+      <h1>{{ deviceId() ? (isGeneral() ? 'Edit item' : 'Edit device') : isGeneral() ? 'New item' : 'New device' }}</h1>
       @if (scanEnabled() || codesEnabled()) {
         <div class="scan-actions">
           <button
@@ -146,11 +149,23 @@ async function downscaleImage(file: File, maxEdge: number): Promise<File> {
         </label>
         <label class="field">
           <span>Category</span>
-          <select class="text" name="category" [(ngModel)]="model.category">
+          <select
+            class="text"
+            name="category"
+            [(ngModel)]="model.category"
+            (ngModelChange)="onCategoryChange()"
+          >
             <option [ngValue]="null">—</option>
-            @for (cat of categories; track cat) {
-              <option [value]="cat">{{ cat }}</option>
-            }
+            <optgroup label="Smart home & building">
+              @for (cat of smartCategories; track cat) {
+                <option [value]="cat">{{ categoryLabel(cat) }}</option>
+              }
+            </optgroup>
+            <optgroup label="Tools & equipment">
+              @for (cat of generalCategories; track cat) {
+                <option [value]="cat">{{ categoryLabel(cat) }}</option>
+              }
+            </optgroup>
           </select>
         </label>
         <label class="field">
@@ -169,6 +184,15 @@ async function downscaleImage(file: File, maxEdge: number): Promise<File> {
               <option [value]="area.id">{{ area.name }}</option>
             }
           </select>
+        </label>
+        <label class="field">
+          <span>Kept at <span class="muted">(within the area)</span></span>
+          <input
+            class="text"
+            name="location"
+            placeholder="e.g. pegboard above the bench"
+            [(ngModel)]="model.location"
+          />
         </label>
         <label class="field">
           <span>Manufacturer</span>
@@ -197,7 +221,7 @@ async function downscaleImage(file: File, maxEdge: number): Promise<File> {
           <input class="text" name="serialNumber" [(ngModel)]="model.serialNumber" />
         </label>
         <label class="field span2">
-          <span>Product link</span>
+          <span>Website / product link</span>
           <input
             class="text"
             name="productUrl"
@@ -223,7 +247,36 @@ async function downscaleImage(file: File, maxEdge: number): Promise<File> {
         </label>
         <label class="field">
           <span>Purchased from</span>
-          <input class="text" name="purchasedFrom" [(ngModel)]="model.purchasedFrom" />
+          <input
+            class="text"
+            name="purchasedFrom"
+            placeholder="Store or website"
+            [(ngModel)]="model.purchasedFrom"
+          />
+        </label>
+        <label class="field span2">
+          <span>User manual link</span>
+          <input
+            class="text"
+            name="manualUrl"
+            type="url"
+            placeholder="https://… (or attach the PDF on the item page)"
+            [(ngModel)]="model.manualUrl"
+          />
+        </label>
+        <label class="field">
+          <span>Warranty ends</span>
+          <input class="text" name="warrantyExpires" type="date" [(ngModel)]="warrantyExpires" />
+        </label>
+        <label class="field">
+          <span>Warranty link</span>
+          <input
+            class="text"
+            name="warrantyUrl"
+            type="url"
+            placeholder="Registration or terms page"
+            [(ngModel)]="model.warrantyUrl"
+          />
         </label>
         <label class="field span2">
           <span>Notes</span>
@@ -231,6 +284,38 @@ async function downscaleImage(file: File, maxEdge: number): Promise<File> {
         </label>
       </div>
 
+      <fieldset class="smart-home">
+        <legend class="cap-label">Smart home</legend>
+        <label class="check">
+          <input
+            type="checkbox"
+            name="haLinked"
+            [(ngModel)]="model.haLinked"
+            (ngModelChange)="flagsTouched = true"
+          />
+          <span>
+            Link with Home Assistant
+            <span class="muted small-inline">
+              — HA sync, auto-link and live mesh data use this device. The add-on only reads
+              Home Assistant; it never creates entities there.
+            </span>
+          </span>
+        </label>
+        <label class="check">
+          <input
+            type="checkbox"
+            name="onNetworkMap"
+            [(ngModel)]="model.onNetworkMap"
+            (ngModelChange)="flagsTouched = true"
+          />
+          <span>
+            Show on the Network map
+            <span class="muted small-inline">— untick for tools, yard equipment and other non-networked things.</span>
+          </span>
+        </label>
+      </fieldset>
+
+      @if (model.haLinked || model.onNetworkMap || selectedCapabilities().length) {
       <div class="field">
         <span class="cap-label">Capabilities</span>
         <div class="chips">
@@ -246,6 +331,7 @@ async function downscaleImage(file: File, maxEdge: number): Promise<File> {
           }
         </div>
       </div>
+      }
 
       <div class="actions">
         <button type="button" class="btn secondary" (click)="cancel()">Cancel</button>
@@ -326,6 +412,25 @@ async function downscaleImage(file: File, maxEdge: number): Promise<File> {
       font-size: 12px;
       color: var(--secondary-text-color);
     }
+    .smart-home {
+      border: 1px solid var(--divider-color);
+      border-radius: 8px;
+      padding: 8px 12px;
+      margin: 8px 0 12px;
+    }
+    .check {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin: 6px 0;
+      cursor: pointer;
+    }
+    .check input {
+      margin-top: 3px;
+    }
+    .small-inline {
+      font-size: 0.85em;
+    }
     .actions {
       display: flex;
       justify-content: flex-end;
@@ -359,12 +464,22 @@ export class DeviceFormPageComponent implements OnInit {
   readonly deviceId = input<string | undefined>(undefined);
   /** Query param: preselect area when coming from an area page. */
   readonly areaId = input<string | undefined>(undefined);
+  /** Query param: `1` opens the form as a general item (tool, equipment). */
+  readonly general = input<string | undefined>(undefined);
 
   protected readonly areas = signal<AreaDto[]>([]);
   protected readonly capabilities = signal<CapabilityTypeDto[]>([]);
   protected readonly selectedCapabilities = signal<string[]>([]);
   protected readonly saving = signal(false);
-  protected readonly categories = DEVICE_CATEGORIES;
+  protected readonly generalCategories = GENERAL_ITEM_CATEGORIES;
+  protected readonly smartCategories = DEVICE_CATEGORIES.filter(
+    (c) => !isGeneralItemCategory(c)
+  );
+  protected readonly categoryLabel = categoryLabel;
+  /** Set once the user ticks/unticks a Smart home box — category changes stop
+   *  adjusting them after that. */
+  protected flagsTouched = false;
+  protected readonly isGeneral = signal(false);
   protected readonly statuses = DEVICE_STATUSES;
 
   protected readonly scanEnabled = signal(false);
@@ -396,9 +511,15 @@ export class DeviceFormPageComponent implements OnInit {
     serialNumber: null,
     productUrl: null,
     purchasedFrom: null,
+    manualUrl: null,
+    location: null,
+    warrantyUrl: null,
+    haLinked: true,
+    onNetworkMap: true,
     notes: null,
   };
   protected purchaseDate = '';
+  protected warrantyExpires = '';
   protected priceEuros: number | null = null;
 
   ngOnInit(): void {
@@ -417,9 +538,23 @@ export class DeviceFormPageComponent implements OnInit {
     const id = this.deviceId();
     if (id) {
       this.devicesApi.get(id).subscribe((device) => this.populate(device));
-    } else if (this.areaId()) {
-      this.model.areaId = this.areaId();
+    } else {
+      if (this.areaId()) this.model.areaId = this.areaId();
+      if (this.general() === '1') {
+        this.model.category = 'tool';
+        this.onCategoryChange();
+      }
     }
+  }
+
+  /** New items follow their category: tools and equipment start off HA and
+   *  off the Network map, smart devices on — until the user sets the boxes. */
+  protected onCategoryChange(): void {
+    const general = isGeneralItemCategory(this.model.category);
+    if (!this.deviceId()) this.isGeneral.set(general);
+    if (this.deviceId() || this.flagsTouched) return;
+    this.model.haLinked = !general;
+    this.model.onNetworkMap = !general;
   }
 
   private populate(device: DeviceDetailDto): void {
@@ -434,9 +569,16 @@ export class DeviceFormPageComponent implements OnInit {
       serialNumber: device.serialNumber,
       productUrl: device.productUrl,
       purchasedFrom: device.purchasedFrom,
+      manualUrl: device.manualUrl,
+      location: device.location,
+      warrantyUrl: device.warrantyUrl,
+      haLinked: device.haLinked,
+      onNetworkMap: device.onNetworkMap,
       notes: device.notes,
     };
+    this.isGeneral.set(!device.onNetworkMap && !device.haLinked);
     this.purchaseDate = device.purchaseDate?.slice(0, 10) ?? '';
+    this.warrantyExpires = device.warrantyExpires?.slice(0, 10) ?? '';
     this.priceEuros =
       device.purchasePriceCents !== null ? device.purchasePriceCents / 100 : null;
     this.currency = device.purchaseCurrency;
@@ -516,6 +658,7 @@ export class DeviceFormPageComponent implements OnInit {
     }
     if (!this.model.category && result.categorySuggestion) {
       this.model.category = result.categorySuggestion as DeviceCategory;
+      this.onCategoryChange();
       chips.push(`Category: ${result.categorySuggestion}`);
     }
     if (result.notesSuggestion) {
@@ -560,6 +703,12 @@ export class DeviceFormPageComponent implements OnInit {
       ...this.model,
       name: this.model.name.trim(),
       productUrl: this.model.productUrl?.trim() || null,
+      manualUrl: this.model.manualUrl?.trim() || null,
+      warrantyUrl: this.model.warrantyUrl?.trim() || null,
+      location: this.model.location?.trim() || null,
+      warrantyExpires: this.warrantyExpires
+        ? new Date(this.warrantyExpires + 'T00:00:00Z').toISOString()
+        : null,
       purchaseDate: this.purchaseDate
         ? new Date(this.purchaseDate + 'T00:00:00Z').toISOString()
         : null,
@@ -577,7 +726,8 @@ export class DeviceFormPageComponent implements OnInit {
         await this.syncCapabilities(device.id);
         await this.attachLabelPhoto(device.id);
         this.saving.set(false);
-        this.toast.success(id ? 'Device updated' : 'Device created');
+        const noun = this.model.onNetworkMap || this.model.haLinked ? 'Device' : 'Item';
+        this.toast.success(id ? `${noun} updated` : `${noun} created`);
         // Opened from a filtered list (Devices or Connections)? Go back to
         // exactly that list — filters, search and sort intact.
         if (!id) this.returnStore.adopt(NEW_DEVICE, device.id);

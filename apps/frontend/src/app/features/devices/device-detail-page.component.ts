@@ -13,6 +13,7 @@ import { forkJoin } from 'rxjs';
 import { Router, RouterLink } from '@angular/router';
 import {
   buildResourceLinks,
+  categoryLabel,
   ConnectionDto,
   ConnectionType,
   DeviceDetailDto,
@@ -239,12 +240,16 @@ import { ManualLookupDialogComponent } from './manual-lookup-dialog.component';
           }
           @if (d.category) {
             <dt>Category</dt>
-            <dd>{{ d.category }}</dd>
+            <dd>{{ categoryLabel(d.category) }}</dd>
           }
-          @if (d.purchaseDate) {
+          @if (d.location) {
+            <dt>Kept at</dt>
+            <dd>{{ d.areaName ? d.areaName + ' — ' : '' }}{{ d.location }}</dd>
+          }
+          @if (d.purchaseDate || d.purchasedFrom) {
             <dt>Purchased</dt>
             <dd>
-              {{ d.purchaseDate.slice(0, 10) }}
+              {{ d.purchaseDate?.slice(0, 10) }}
               @if (d.purchasePriceCents !== null) {
                 for {{ localeStore.money(d.purchasePriceCents, d.purchaseCurrency) }}
               }
@@ -259,6 +264,40 @@ import { ManualLookupDialogComponent } from './manual-lookup-dialog.component';
               <a [href]="d.productUrl" target="_blank" rel="noopener">
                 {{ d.productUrl }} <app-icon [path]="icons.openInNew" [size]="14" />
               </a>
+            </dd>
+          }
+          @if (d.manualUrl) {
+            <dt>User manual</dt>
+            <dd>
+              <a [href]="d.manualUrl" target="_blank" rel="noopener">
+                {{ d.manualUrl }} <app-icon [path]="icons.openInNew" [size]="14" />
+              </a>
+            </dd>
+          }
+          @if (d.warrantyExpires || d.warrantyUrl) {
+            <dt>Warranty</dt>
+            <dd>
+              @if (d.warrantyExpires) {
+                {{ warrantyText(d.warrantyExpires) }}
+              }
+              @if (d.warrantyUrl) {
+                <a [href]="d.warrantyUrl" target="_blank" rel="noopener">
+                  {{ d.warrantyExpires ? 'details' : d.warrantyUrl }}
+                  <app-icon [path]="icons.openInNew" [size]="14" />
+                </a>
+              }
+            </dd>
+          }
+          @if (!d.haLinked || !d.onNetworkMap) {
+            <dt>Smart home</dt>
+            <dd class="muted">
+              {{
+                !d.haLinked && !d.onNetworkMap
+                  ? 'General item — not linked to Home Assistant, not on the Network map'
+                  : !d.haLinked
+                    ? 'Not linked to Home Assistant'
+                    : 'Not on the Network map'
+              }}
             </dd>
           }
           @if (d.haDeviceId) {
@@ -539,6 +578,16 @@ import { ManualLookupDialogComponent } from './manual-lookup-dialog.component';
   `,
 })
 export class DeviceDetailPageComponent implements OnInit {
+  protected readonly categoryLabel = categoryLabel;
+
+  /** "until 2027-05-01 (in 146 days)" / "ended 2025-01-01". */
+  protected warrantyText(iso: string): string {
+    const end = new Date(iso);
+    const date = iso.slice(0, 10);
+    const days = Math.ceil((end.getTime() - Date.now()) / 86_400_000);
+    if (days < 0) return `ended ${date}`;
+    return `until ${date} (${days === 0 ? 'ends today' : `in ${days} day${days === 1 ? '' : 's'}`})`;
+  }
   private readonly region = inject(RegionStore);
   private readonly devicesApi = inject(DevicesApi);
   private readonly connectionsApi = inject(ConnectionsApi);

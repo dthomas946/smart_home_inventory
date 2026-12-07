@@ -49,6 +49,12 @@ export type DeviceMinAggregateOutputType = {
   purchaseCurrency: string | null
   purchasedFrom: string | null
   productUrl: string | null
+  manualUrl: string | null
+  location: string | null
+  warrantyExpires: Date | null
+  warrantyUrl: string | null
+  haLinked: boolean | null
+  onNetworkMap: boolean | null
   notes: string | null
   status: $Enums.DeviceStatus | null
   areaId: string | null
@@ -77,6 +83,12 @@ export type DeviceMaxAggregateOutputType = {
   purchaseCurrency: string | null
   purchasedFrom: string | null
   productUrl: string | null
+  manualUrl: string | null
+  location: string | null
+  warrantyExpires: Date | null
+  warrantyUrl: string | null
+  haLinked: boolean | null
+  onNetworkMap: boolean | null
   notes: string | null
   status: $Enums.DeviceStatus | null
   areaId: string | null
@@ -105,6 +117,12 @@ export type DeviceCountAggregateOutputType = {
   purchaseCurrency: number
   purchasedFrom: number
   productUrl: number
+  manualUrl: number
+  location: number
+  warrantyExpires: number
+  warrantyUrl: number
+  haLinked: number
+  onNetworkMap: number
   notes: number
   status: number
   areaId: number
@@ -143,6 +161,12 @@ export type DeviceMinAggregateInputType = {
   purchaseCurrency?: true
   purchasedFrom?: true
   productUrl?: true
+  manualUrl?: true
+  location?: true
+  warrantyExpires?: true
+  warrantyUrl?: true
+  haLinked?: true
+  onNetworkMap?: true
   notes?: true
   status?: true
   areaId?: true
@@ -171,6 +195,12 @@ export type DeviceMaxAggregateInputType = {
   purchaseCurrency?: true
   purchasedFrom?: true
   productUrl?: true
+  manualUrl?: true
+  location?: true
+  warrantyExpires?: true
+  warrantyUrl?: true
+  haLinked?: true
+  onNetworkMap?: true
   notes?: true
   status?: true
   areaId?: true
@@ -199,6 +229,12 @@ export type DeviceCountAggregateInputType = {
   purchaseCurrency?: true
   purchasedFrom?: true
   productUrl?: true
+  manualUrl?: true
+  location?: true
+  warrantyExpires?: true
+  warrantyUrl?: true
+  haLinked?: true
+  onNetworkMap?: true
   notes?: true
   status?: true
   areaId?: true
@@ -314,6 +350,12 @@ export type DeviceGroupByOutputType = {
   purchaseCurrency: string | null
   purchasedFrom: string | null
   productUrl: string | null
+  manualUrl: string | null
+  location: string | null
+  warrantyExpires: Date | null
+  warrantyUrl: string | null
+  haLinked: boolean
+  onNetworkMap: boolean
   notes: string | null
   status: $Enums.DeviceStatus
   areaId: string | null
@@ -365,6 +407,12 @@ export type DeviceWhereInput = {
   purchaseCurrency?: Prisma.StringNullableFilter<"Device"> | string | null
   purchasedFrom?: Prisma.StringNullableFilter<"Device"> | string | null
   productUrl?: Prisma.StringNullableFilter<"Device"> | string | null
+  manualUrl?: Prisma.StringNullableFilter<"Device"> | string | null
+  location?: Prisma.StringNullableFilter<"Device"> | string | null
+  warrantyExpires?: Prisma.DateTimeNullableFilter<"Device"> | Date | string | null
+  warrantyUrl?: Prisma.StringNullableFilter<"Device"> | string | null
+  haLinked?: Prisma.BoolFilter<"Device"> | boolean
+  onNetworkMap?: Prisma.BoolFilter<"Device"> | boolean
   notes?: Prisma.StringNullableFilter<"Device"> | string | null
   status?: Prisma.EnumDeviceStatusFilter<"Device"> | $Enums.DeviceStatus
   areaId?: Prisma.StringNullableFilter<"Device"> | string | null
@@ -401,6 +449,12 @@ export type DeviceOrderByWithRelationInput = {
   purchaseCurrency?: Prisma.SortOrderInput | Prisma.SortOrder
   purchasedFrom?: Prisma.SortOrderInput | Prisma.SortOrder
   productUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  manualUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  location?: Prisma.SortOrderInput | Prisma.SortOrder
+  warrantyExpires?: Prisma.SortOrderInput | Prisma.SortOrder
+  warrantyUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  haLinked?: Prisma.SortOrder
+  onNetworkMap?: Prisma.SortOrder
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   areaId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -442,6 +496,12 @@ export type DeviceWhereUniqueInput = Prisma.AtLeast<{
   purchaseCurrency?: Prisma.StringNullableFilter<"Device"> | string | null
   purchasedFrom?: Prisma.StringNullableFilter<"Device"> | string | null
   productUrl?: Prisma.StringNullableFilter<"Device"> | string | null
+  manualUrl?: Prisma.StringNullableFilter<"Device"> | string | null
+  location?: Prisma.StringNullableFilter<"Device"> | string | null
+  warrantyExpires?: Prisma.DateTimeNullableFilter<"Device"> | Date | string | null
+  warrantyUrl?: Prisma.StringNullableFilter<"Device"> | string | null
+  haLinked?: Prisma.BoolFilter<"Device"> | boolean
+  onNetworkMap?: Prisma.BoolFilter<"Device"> | boolean
   notes?: Prisma.StringNullableFilter<"Device"> | string | null
   status?: Prisma.EnumDeviceStatusFilter<"Device"> | $Enums.DeviceStatus
   areaId?: Prisma.StringNullableFilter<"Device"> | string | null
@@ -476,6 +536,12 @@ export type DeviceOrderByWithAggregationInput = {
   purchaseCurrency?: Prisma.SortOrderInput | Prisma.SortOrder
   purchasedFrom?: Prisma.SortOrderInput | Prisma.SortOrder
   productUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  manualUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  location?: Prisma.SortOrderInput | Prisma.SortOrder
+  warrantyExpires?: Prisma.SortOrderInput | Prisma.SortOrder
+  warrantyUrl?: Prisma.SortOrderInput | Prisma.SortOrder
+  haLinked?: Prisma.SortOrder
+  onNetworkMap?: Prisma.SortOrder
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   areaId?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -512,6 +578,12 @@ export type DeviceScalarWhereWithAggregatesInput = {
   purchaseCurrency?: Prisma.StringNullableWithAggregatesFilter<"Device"> | string | null
   purchasedFrom?: Prisma.StringNullableWithAggregatesFilter<"Device"> | string | null
   productUrl?: Prisma.StringNullableWithAggregatesFilter<"Device"> | string | null
+  manualUrl?: Prisma.StringNullableWithAggregatesFilter<"Device"> | string | null
+  location?: Prisma.StringNullableWithAggregatesFilter<"Device"> | string | null
+  warrantyExpires?: Prisma.DateTimeNullableWithAggregatesFilter<"Device"> | Date | string | null
+  warrantyUrl?: Prisma.StringNullableWithAggregatesFilter<"Device"> | string | null
+  haLinked?: Prisma.BoolWithAggregatesFilter<"Device"> | boolean
+  onNetworkMap?: Prisma.BoolWithAggregatesFilter<"Device"> | boolean
   notes?: Prisma.StringNullableWithAggregatesFilter<"Device"> | string | null
   status?: Prisma.EnumDeviceStatusWithAggregatesFilter<"Device"> | $Enums.DeviceStatus
   areaId?: Prisma.StringNullableWithAggregatesFilter<"Device"> | string | null
@@ -540,6 +612,12 @@ export type DeviceCreateInput = {
   purchaseCurrency?: string | null
   purchasedFrom?: string | null
   productUrl?: string | null
+  manualUrl?: string | null
+  location?: string | null
+  warrantyExpires?: Date | string | null
+  warrantyUrl?: string | null
+  haLinked?: boolean
+  onNetworkMap?: boolean
   notes?: string | null
   status?: $Enums.DeviceStatus
   haDeviceId?: string | null
@@ -574,6 +652,12 @@ export type DeviceUncheckedCreateInput = {
   purchaseCurrency?: string | null
   purchasedFrom?: string | null
   productUrl?: string | null
+  manualUrl?: string | null
+  location?: string | null
+  warrantyExpires?: Date | string | null
+  warrantyUrl?: string | null
+  haLinked?: boolean
+  onNetworkMap?: boolean
   notes?: string | null
   status?: $Enums.DeviceStatus
   areaId?: string | null
@@ -608,6 +692,12 @@ export type DeviceUpdateInput = {
   purchaseCurrency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   purchasedFrom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   productUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  manualUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  warrantyExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  warrantyUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  haLinked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  onNetworkMap?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumDeviceStatusFieldUpdateOperationsInput | $Enums.DeviceStatus
   haDeviceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -642,6 +732,12 @@ export type DeviceUncheckedUpdateInput = {
   purchaseCurrency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   purchasedFrom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   productUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  manualUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  warrantyExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  warrantyUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  haLinked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  onNetworkMap?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumDeviceStatusFieldUpdateOperationsInput | $Enums.DeviceStatus
   areaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -676,6 +772,12 @@ export type DeviceCreateManyInput = {
   purchaseCurrency?: string | null
   purchasedFrom?: string | null
   productUrl?: string | null
+  manualUrl?: string | null
+  location?: string | null
+  warrantyExpires?: Date | string | null
+  warrantyUrl?: string | null
+  haLinked?: boolean
+  onNetworkMap?: boolean
   notes?: string | null
   status?: $Enums.DeviceStatus
   areaId?: string | null
@@ -704,6 +806,12 @@ export type DeviceUpdateManyMutationInput = {
   purchaseCurrency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   purchasedFrom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   productUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  manualUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  warrantyExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  warrantyUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  haLinked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  onNetworkMap?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumDeviceStatusFieldUpdateOperationsInput | $Enums.DeviceStatus
   haDeviceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -730,6 +838,12 @@ export type DeviceUncheckedUpdateManyInput = {
   purchaseCurrency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   purchasedFrom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   productUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  manualUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  warrantyExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  warrantyUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  haLinked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  onNetworkMap?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumDeviceStatusFieldUpdateOperationsInput | $Enums.DeviceStatus
   areaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -768,6 +882,12 @@ export type DeviceCountOrderByAggregateInput = {
   purchaseCurrency?: Prisma.SortOrder
   purchasedFrom?: Prisma.SortOrder
   productUrl?: Prisma.SortOrder
+  manualUrl?: Prisma.SortOrder
+  location?: Prisma.SortOrder
+  warrantyExpires?: Prisma.SortOrder
+  warrantyUrl?: Prisma.SortOrder
+  haLinked?: Prisma.SortOrder
+  onNetworkMap?: Prisma.SortOrder
   notes?: Prisma.SortOrder
   status?: Prisma.SortOrder
   areaId?: Prisma.SortOrder
@@ -800,6 +920,12 @@ export type DeviceMaxOrderByAggregateInput = {
   purchaseCurrency?: Prisma.SortOrder
   purchasedFrom?: Prisma.SortOrder
   productUrl?: Prisma.SortOrder
+  manualUrl?: Prisma.SortOrder
+  location?: Prisma.SortOrder
+  warrantyExpires?: Prisma.SortOrder
+  warrantyUrl?: Prisma.SortOrder
+  haLinked?: Prisma.SortOrder
+  onNetworkMap?: Prisma.SortOrder
   notes?: Prisma.SortOrder
   status?: Prisma.SortOrder
   areaId?: Prisma.SortOrder
@@ -828,6 +954,12 @@ export type DeviceMinOrderByAggregateInput = {
   purchaseCurrency?: Prisma.SortOrder
   purchasedFrom?: Prisma.SortOrder
   productUrl?: Prisma.SortOrder
+  manualUrl?: Prisma.SortOrder
+  location?: Prisma.SortOrder
+  warrantyExpires?: Prisma.SortOrder
+  warrantyUrl?: Prisma.SortOrder
+  haLinked?: Prisma.SortOrder
+  onNetworkMap?: Prisma.SortOrder
   notes?: Prisma.SortOrder
   status?: Prisma.SortOrder
   areaId?: Prisma.SortOrder
@@ -1044,6 +1176,12 @@ export type DeviceCreateWithoutAreaInput = {
   purchaseCurrency?: string | null
   purchasedFrom?: string | null
   productUrl?: string | null
+  manualUrl?: string | null
+  location?: string | null
+  warrantyExpires?: Date | string | null
+  warrantyUrl?: string | null
+  haLinked?: boolean
+  onNetworkMap?: boolean
   notes?: string | null
   status?: $Enums.DeviceStatus
   haDeviceId?: string | null
@@ -1077,6 +1215,12 @@ export type DeviceUncheckedCreateWithoutAreaInput = {
   purchaseCurrency?: string | null
   purchasedFrom?: string | null
   productUrl?: string | null
+  manualUrl?: string | null
+  location?: string | null
+  warrantyExpires?: Date | string | null
+  warrantyUrl?: string | null
+  haLinked?: boolean
+  onNetworkMap?: boolean
   notes?: string | null
   status?: $Enums.DeviceStatus
   haDeviceId?: string | null
@@ -1138,6 +1282,12 @@ export type DeviceScalarWhereInput = {
   purchaseCurrency?: Prisma.StringNullableFilter<"Device"> | string | null
   purchasedFrom?: Prisma.StringNullableFilter<"Device"> | string | null
   productUrl?: Prisma.StringNullableFilter<"Device"> | string | null
+  manualUrl?: Prisma.StringNullableFilter<"Device"> | string | null
+  location?: Prisma.StringNullableFilter<"Device"> | string | null
+  warrantyExpires?: Prisma.DateTimeNullableFilter<"Device"> | Date | string | null
+  warrantyUrl?: Prisma.StringNullableFilter<"Device"> | string | null
+  haLinked?: Prisma.BoolFilter<"Device"> | boolean
+  onNetworkMap?: Prisma.BoolFilter<"Device"> | boolean
   notes?: Prisma.StringNullableFilter<"Device"> | string | null
   status?: Prisma.EnumDeviceStatusFilter<"Device"> | $Enums.DeviceStatus
   areaId?: Prisma.StringNullableFilter<"Device"> | string | null
@@ -1166,6 +1316,12 @@ export type DeviceCreateWithoutAttachmentsInput = {
   purchaseCurrency?: string | null
   purchasedFrom?: string | null
   productUrl?: string | null
+  manualUrl?: string | null
+  location?: string | null
+  warrantyExpires?: Date | string | null
+  warrantyUrl?: string | null
+  haLinked?: boolean
+  onNetworkMap?: boolean
   notes?: string | null
   status?: $Enums.DeviceStatus
   haDeviceId?: string | null
@@ -1199,6 +1355,12 @@ export type DeviceUncheckedCreateWithoutAttachmentsInput = {
   purchaseCurrency?: string | null
   purchasedFrom?: string | null
   productUrl?: string | null
+  manualUrl?: string | null
+  location?: string | null
+  warrantyExpires?: Date | string | null
+  warrantyUrl?: string | null
+  haLinked?: boolean
+  onNetworkMap?: boolean
   notes?: string | null
   status?: $Enums.DeviceStatus
   areaId?: string | null
@@ -1237,6 +1399,12 @@ export type DeviceCreateWithoutPrimaryImageInput = {
   purchaseCurrency?: string | null
   purchasedFrom?: string | null
   productUrl?: string | null
+  manualUrl?: string | null
+  location?: string | null
+  warrantyExpires?: Date | string | null
+  warrantyUrl?: string | null
+  haLinked?: boolean
+  onNetworkMap?: boolean
   notes?: string | null
   status?: $Enums.DeviceStatus
   haDeviceId?: string | null
@@ -1270,6 +1438,12 @@ export type DeviceUncheckedCreateWithoutPrimaryImageInput = {
   purchaseCurrency?: string | null
   purchasedFrom?: string | null
   productUrl?: string | null
+  manualUrl?: string | null
+  location?: string | null
+  warrantyExpires?: Date | string | null
+  warrantyUrl?: string | null
+  haLinked?: boolean
+  onNetworkMap?: boolean
   notes?: string | null
   status?: $Enums.DeviceStatus
   areaId?: string | null
@@ -1319,6 +1493,12 @@ export type DeviceUpdateWithoutAttachmentsInput = {
   purchaseCurrency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   purchasedFrom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   productUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  manualUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  warrantyExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  warrantyUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  haLinked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  onNetworkMap?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumDeviceStatusFieldUpdateOperationsInput | $Enums.DeviceStatus
   haDeviceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1352,6 +1532,12 @@ export type DeviceUncheckedUpdateWithoutAttachmentsInput = {
   purchaseCurrency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   purchasedFrom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   productUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  manualUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  warrantyExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  warrantyUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  haLinked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  onNetworkMap?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumDeviceStatusFieldUpdateOperationsInput | $Enums.DeviceStatus
   areaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1396,6 +1582,12 @@ export type DeviceUpdateWithoutPrimaryImageInput = {
   purchaseCurrency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   purchasedFrom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   productUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  manualUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  warrantyExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  warrantyUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  haLinked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  onNetworkMap?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumDeviceStatusFieldUpdateOperationsInput | $Enums.DeviceStatus
   haDeviceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1429,6 +1621,12 @@ export type DeviceUncheckedUpdateWithoutPrimaryImageInput = {
   purchaseCurrency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   purchasedFrom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   productUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  manualUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  warrantyExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  warrantyUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  haLinked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  onNetworkMap?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumDeviceStatusFieldUpdateOperationsInput | $Enums.DeviceStatus
   areaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1462,6 +1660,12 @@ export type DeviceCreateWithoutCapabilitiesInput = {
   purchaseCurrency?: string | null
   purchasedFrom?: string | null
   productUrl?: string | null
+  manualUrl?: string | null
+  location?: string | null
+  warrantyExpires?: Date | string | null
+  warrantyUrl?: string | null
+  haLinked?: boolean
+  onNetworkMap?: boolean
   notes?: string | null
   status?: $Enums.DeviceStatus
   haDeviceId?: string | null
@@ -1495,6 +1699,12 @@ export type DeviceUncheckedCreateWithoutCapabilitiesInput = {
   purchaseCurrency?: string | null
   purchasedFrom?: string | null
   productUrl?: string | null
+  manualUrl?: string | null
+  location?: string | null
+  warrantyExpires?: Date | string | null
+  warrantyUrl?: string | null
+  haLinked?: boolean
+  onNetworkMap?: boolean
   notes?: string | null
   status?: $Enums.DeviceStatus
   areaId?: string | null
@@ -1544,6 +1754,12 @@ export type DeviceUpdateWithoutCapabilitiesInput = {
   purchaseCurrency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   purchasedFrom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   productUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  manualUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  warrantyExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  warrantyUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  haLinked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  onNetworkMap?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumDeviceStatusFieldUpdateOperationsInput | $Enums.DeviceStatus
   haDeviceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1577,6 +1793,12 @@ export type DeviceUncheckedUpdateWithoutCapabilitiesInput = {
   purchaseCurrency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   purchasedFrom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   productUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  manualUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  warrantyExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  warrantyUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  haLinked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  onNetworkMap?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumDeviceStatusFieldUpdateOperationsInput | $Enums.DeviceStatus
   areaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1610,6 +1832,12 @@ export type DeviceCreateWithoutConnectionsFromInput = {
   purchaseCurrency?: string | null
   purchasedFrom?: string | null
   productUrl?: string | null
+  manualUrl?: string | null
+  location?: string | null
+  warrantyExpires?: Date | string | null
+  warrantyUrl?: string | null
+  haLinked?: boolean
+  onNetworkMap?: boolean
   notes?: string | null
   status?: $Enums.DeviceStatus
   haDeviceId?: string | null
@@ -1643,6 +1871,12 @@ export type DeviceUncheckedCreateWithoutConnectionsFromInput = {
   purchaseCurrency?: string | null
   purchasedFrom?: string | null
   productUrl?: string | null
+  manualUrl?: string | null
+  location?: string | null
+  warrantyExpires?: Date | string | null
+  warrantyUrl?: string | null
+  haLinked?: boolean
+  onNetworkMap?: boolean
   notes?: string | null
   status?: $Enums.DeviceStatus
   areaId?: string | null
@@ -1681,6 +1915,12 @@ export type DeviceCreateWithoutConnectionsToInput = {
   purchaseCurrency?: string | null
   purchasedFrom?: string | null
   productUrl?: string | null
+  manualUrl?: string | null
+  location?: string | null
+  warrantyExpires?: Date | string | null
+  warrantyUrl?: string | null
+  haLinked?: boolean
+  onNetworkMap?: boolean
   notes?: string | null
   status?: $Enums.DeviceStatus
   haDeviceId?: string | null
@@ -1714,6 +1954,12 @@ export type DeviceUncheckedCreateWithoutConnectionsToInput = {
   purchaseCurrency?: string | null
   purchasedFrom?: string | null
   productUrl?: string | null
+  manualUrl?: string | null
+  location?: string | null
+  warrantyExpires?: Date | string | null
+  warrantyUrl?: string | null
+  haLinked?: boolean
+  onNetworkMap?: boolean
   notes?: string | null
   status?: $Enums.DeviceStatus
   areaId?: string | null
@@ -1763,6 +2009,12 @@ export type DeviceUpdateWithoutConnectionsFromInput = {
   purchaseCurrency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   purchasedFrom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   productUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  manualUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  warrantyExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  warrantyUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  haLinked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  onNetworkMap?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumDeviceStatusFieldUpdateOperationsInput | $Enums.DeviceStatus
   haDeviceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1796,6 +2048,12 @@ export type DeviceUncheckedUpdateWithoutConnectionsFromInput = {
   purchaseCurrency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   purchasedFrom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   productUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  manualUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  warrantyExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  warrantyUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  haLinked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  onNetworkMap?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumDeviceStatusFieldUpdateOperationsInput | $Enums.DeviceStatus
   areaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1840,6 +2098,12 @@ export type DeviceUpdateWithoutConnectionsToInput = {
   purchaseCurrency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   purchasedFrom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   productUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  manualUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  warrantyExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  warrantyUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  haLinked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  onNetworkMap?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumDeviceStatusFieldUpdateOperationsInput | $Enums.DeviceStatus
   haDeviceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1873,6 +2137,12 @@ export type DeviceUncheckedUpdateWithoutConnectionsToInput = {
   purchaseCurrency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   purchasedFrom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   productUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  manualUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  warrantyExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  warrantyUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  haLinked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  onNetworkMap?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumDeviceStatusFieldUpdateOperationsInput | $Enums.DeviceStatus
   areaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -1906,6 +2176,12 @@ export type DeviceCreateWithoutAutoLinkRulesInput = {
   purchaseCurrency?: string | null
   purchasedFrom?: string | null
   productUrl?: string | null
+  manualUrl?: string | null
+  location?: string | null
+  warrantyExpires?: Date | string | null
+  warrantyUrl?: string | null
+  haLinked?: boolean
+  onNetworkMap?: boolean
   notes?: string | null
   status?: $Enums.DeviceStatus
   haDeviceId?: string | null
@@ -1939,6 +2215,12 @@ export type DeviceUncheckedCreateWithoutAutoLinkRulesInput = {
   purchaseCurrency?: string | null
   purchasedFrom?: string | null
   productUrl?: string | null
+  manualUrl?: string | null
+  location?: string | null
+  warrantyExpires?: Date | string | null
+  warrantyUrl?: string | null
+  haLinked?: boolean
+  onNetworkMap?: boolean
   notes?: string | null
   status?: $Enums.DeviceStatus
   areaId?: string | null
@@ -1988,6 +2270,12 @@ export type DeviceUpdateWithoutAutoLinkRulesInput = {
   purchaseCurrency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   purchasedFrom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   productUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  manualUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  warrantyExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  warrantyUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  haLinked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  onNetworkMap?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumDeviceStatusFieldUpdateOperationsInput | $Enums.DeviceStatus
   haDeviceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2021,6 +2309,12 @@ export type DeviceUncheckedUpdateWithoutAutoLinkRulesInput = {
   purchaseCurrency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   purchasedFrom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   productUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  manualUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  warrantyExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  warrantyUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  haLinked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  onNetworkMap?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumDeviceStatusFieldUpdateOperationsInput | $Enums.DeviceStatus
   areaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2054,6 +2348,12 @@ export type DeviceCreateWithoutDiagramsInput = {
   purchaseCurrency?: string | null
   purchasedFrom?: string | null
   productUrl?: string | null
+  manualUrl?: string | null
+  location?: string | null
+  warrantyExpires?: Date | string | null
+  warrantyUrl?: string | null
+  haLinked?: boolean
+  onNetworkMap?: boolean
   notes?: string | null
   status?: $Enums.DeviceStatus
   haDeviceId?: string | null
@@ -2087,6 +2387,12 @@ export type DeviceUncheckedCreateWithoutDiagramsInput = {
   purchaseCurrency?: string | null
   purchasedFrom?: string | null
   productUrl?: string | null
+  manualUrl?: string | null
+  location?: string | null
+  warrantyExpires?: Date | string | null
+  warrantyUrl?: string | null
+  haLinked?: boolean
+  onNetworkMap?: boolean
   notes?: string | null
   status?: $Enums.DeviceStatus
   areaId?: string | null
@@ -2136,6 +2442,12 @@ export type DeviceUpdateWithoutDiagramsInput = {
   purchaseCurrency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   purchasedFrom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   productUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  manualUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  warrantyExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  warrantyUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  haLinked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  onNetworkMap?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumDeviceStatusFieldUpdateOperationsInput | $Enums.DeviceStatus
   haDeviceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2169,6 +2481,12 @@ export type DeviceUncheckedUpdateWithoutDiagramsInput = {
   purchaseCurrency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   purchasedFrom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   productUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  manualUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  warrantyExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  warrantyUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  haLinked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  onNetworkMap?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumDeviceStatusFieldUpdateOperationsInput | $Enums.DeviceStatus
   areaId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2202,6 +2520,12 @@ export type DeviceCreateManyAreaInput = {
   purchaseCurrency?: string | null
   purchasedFrom?: string | null
   productUrl?: string | null
+  manualUrl?: string | null
+  location?: string | null
+  warrantyExpires?: Date | string | null
+  warrantyUrl?: string | null
+  haLinked?: boolean
+  onNetworkMap?: boolean
   notes?: string | null
   status?: $Enums.DeviceStatus
   haDeviceId?: string | null
@@ -2229,6 +2553,12 @@ export type DeviceUpdateWithoutAreaInput = {
   purchaseCurrency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   purchasedFrom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   productUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  manualUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  warrantyExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  warrantyUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  haLinked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  onNetworkMap?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumDeviceStatusFieldUpdateOperationsInput | $Enums.DeviceStatus
   haDeviceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2262,6 +2592,12 @@ export type DeviceUncheckedUpdateWithoutAreaInput = {
   purchaseCurrency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   purchasedFrom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   productUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  manualUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  warrantyExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  warrantyUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  haLinked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  onNetworkMap?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumDeviceStatusFieldUpdateOperationsInput | $Enums.DeviceStatus
   haDeviceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2295,6 +2631,12 @@ export type DeviceUncheckedUpdateManyWithoutAreaInput = {
   purchaseCurrency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   purchasedFrom?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   productUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  manualUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  warrantyExpires?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  warrantyUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  haLinked?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  onNetworkMap?: Prisma.BoolFieldUpdateOperationsInput | boolean
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumDeviceStatusFieldUpdateOperationsInput | $Enums.DeviceStatus
   haDeviceId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -2398,6 +2740,12 @@ export type DeviceSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   purchaseCurrency?: boolean
   purchasedFrom?: boolean
   productUrl?: boolean
+  manualUrl?: boolean
+  location?: boolean
+  warrantyExpires?: boolean
+  warrantyUrl?: boolean
+  haLinked?: boolean
+  onNetworkMap?: boolean
   notes?: boolean
   status?: boolean
   areaId?: boolean
@@ -2435,6 +2783,12 @@ export type DeviceSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extens
   purchaseCurrency?: boolean
   purchasedFrom?: boolean
   productUrl?: boolean
+  manualUrl?: boolean
+  location?: boolean
+  warrantyExpires?: boolean
+  warrantyUrl?: boolean
+  haLinked?: boolean
+  onNetworkMap?: boolean
   notes?: boolean
   status?: boolean
   areaId?: boolean
@@ -2465,6 +2819,12 @@ export type DeviceSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
   purchaseCurrency?: boolean
   purchasedFrom?: boolean
   productUrl?: boolean
+  manualUrl?: boolean
+  location?: boolean
+  warrantyExpires?: boolean
+  warrantyUrl?: boolean
+  haLinked?: boolean
+  onNetworkMap?: boolean
   notes?: boolean
   status?: boolean
   areaId?: boolean
@@ -2495,6 +2855,12 @@ export type DeviceSelectScalar = {
   purchaseCurrency?: boolean
   purchasedFrom?: boolean
   productUrl?: boolean
+  manualUrl?: boolean
+  location?: boolean
+  warrantyExpires?: boolean
+  warrantyUrl?: boolean
+  haLinked?: boolean
+  onNetworkMap?: boolean
   notes?: boolean
   status?: boolean
   areaId?: boolean
@@ -2508,7 +2874,7 @@ export type DeviceSelectScalar = {
   updatedAt?: boolean
 }
 
-export type DeviceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "category" | "manufacturer" | "brand" | "haIntegrations" | "haMacs" | "model" | "serialNumber" | "purchaseDate" | "purchasePriceCents" | "purchaseCurrency" | "purchasedFrom" | "productUrl" | "notes" | "status" | "areaId" | "haDeviceId" | "haName" | "haAreaIdAtSync" | "haOrphaned" | "source" | "primaryImageId" | "createdAt" | "updatedAt", ExtArgs["result"]["device"]>
+export type DeviceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "name" | "category" | "manufacturer" | "brand" | "haIntegrations" | "haMacs" | "model" | "serialNumber" | "purchaseDate" | "purchasePriceCents" | "purchaseCurrency" | "purchasedFrom" | "productUrl" | "manualUrl" | "location" | "warrantyExpires" | "warrantyUrl" | "haLinked" | "onNetworkMap" | "notes" | "status" | "areaId" | "haDeviceId" | "haName" | "haAreaIdAtSync" | "haOrphaned" | "source" | "primaryImageId" | "createdAt" | "updatedAt", ExtArgs["result"]["device"]>
 export type DeviceInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   area?: boolean | Prisma.Device$areaArgs<ExtArgs>
   primaryImage?: boolean | Prisma.Device$primaryImageArgs<ExtArgs>
@@ -2566,6 +2932,28 @@ export type $DevicePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     purchaseCurrency: string | null
     purchasedFrom: string | null
     productUrl: string | null
+    /**
+     * Link to the user manual / product guide (files go in attachments, kind=manual).
+     */
+    manualUrl: string | null
+    /**
+     * Where it's kept within its area ("pegboard above the bench", "shed, left wall").
+     */
+    location: string | null
+    warrantyExpires: Date | null
+    /**
+     * Warranty registration / terms page (documents go in attachments, kind=warranty).
+     */
+    warrantyUrl: string | null
+    /**
+     * Home Assistant sync, auto-link and live mesh data use this device. Off for
+     * general items (tools, a lawnmower). The add-on never creates HA entities.
+     */
+    haLinked: boolean
+    /**
+     * Shown on the Network map. Off for general items.
+     */
+    onNetworkMap: boolean
     notes: string | null
     status: $Enums.DeviceStatus
     areaId: string | null
@@ -3022,6 +3410,12 @@ export interface DeviceFieldRefs {
   readonly purchaseCurrency: Prisma.FieldRef<"Device", 'String'>
   readonly purchasedFrom: Prisma.FieldRef<"Device", 'String'>
   readonly productUrl: Prisma.FieldRef<"Device", 'String'>
+  readonly manualUrl: Prisma.FieldRef<"Device", 'String'>
+  readonly location: Prisma.FieldRef<"Device", 'String'>
+  readonly warrantyExpires: Prisma.FieldRef<"Device", 'DateTime'>
+  readonly warrantyUrl: Prisma.FieldRef<"Device", 'String'>
+  readonly haLinked: Prisma.FieldRef<"Device", 'Boolean'>
+  readonly onNetworkMap: Prisma.FieldRef<"Device", 'Boolean'>
   readonly notes: Prisma.FieldRef<"Device", 'String'>
   readonly status: Prisma.FieldRef<"Device", 'DeviceStatus'>
   readonly areaId: Prisma.FieldRef<"Device", 'String'>

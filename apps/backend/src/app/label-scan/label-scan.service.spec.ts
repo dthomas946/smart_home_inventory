@@ -56,3 +56,15 @@ describe('buildNotes', () => {
     expect(buildNotes(normalizeFields({}))).toBe('');
   });
 });
+
+describe('guessCategory — general items', () => {
+  it('files yard equipment and tools away from pumps, fans and lights', () => {
+    expect(guessCategory('Self-Propelled Lawn Mower')).toBe('lawn_garden');
+    expect(guessCategory('Cordless Leaf Blower')).toBe('lawn_garden');
+    expect(guessCategory('20V MAX Cordless Drill/Driver')).toBe('tool');
+    expect(guessCategory('Circular Saw')).toBe('tool');
+    // An HVAC blower or an LED driver is not a tool.
+    expect(guessCategory('Blower Motor')).toBe('fan');
+    expect(guessCategory('LED Driver')).toBeNull();
+  });
+});

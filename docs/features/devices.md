@@ -20,6 +20,9 @@ it lives in.
 - One attachment can be marked as the **primary image** (named Prisma relation
   with `SetNull` on delete; must be an image owned by the same device —
   enforced in `DevicesService.setPrimaryImage`).
+- Not everything is a smart device: tools, yard equipment and household
+  goods are devices too, with `haLinked` / `onNetworkMap` switched off. See
+  [general-items.md](general-items.md).
 - List filtering (search, area, status, capability) is done server-side; the
   frontend mirrors filters into URL query params so list state survives
   back-navigation.

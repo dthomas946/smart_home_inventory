@@ -33,6 +33,17 @@ export interface DeviceDto {
   purchaseCurrency: string | null;
   purchasedFrom: string | null;
   productUrl: string | null;
+  /** Link to the user manual / product guide. */
+  manualUrl: string | null;
+  /** Where it's kept within its area ("pegboard above the bench"). */
+  location: string | null;
+  warrantyExpires: string | null;
+  warrantyUrl: string | null;
+  /** Home Assistant sync, auto-link and live mesh data use this device.
+   *  The add-on only reads HA — it never creates entities there. */
+  haLinked: boolean;
+  /** Shown on the Network map. */
+  onNetworkMap: boolean;
   notes: string | null;
   status: DeviceStatus;
   areaId: string | null;
@@ -70,6 +81,12 @@ export const CreateDeviceSchema = z.object({
   purchaseCurrency: z.string().length(3).nullish(),
   purchasedFrom: z.string().max(200).nullish(),
   productUrl: z.url().max(2000).nullish(),
+  manualUrl: z.url().max(2000).nullish(),
+  location: z.string().max(200).nullish(),
+  warrantyExpires: z.iso.datetime().nullish(),
+  warrantyUrl: z.url().max(2000).nullish(),
+  haLinked: z.boolean().optional(),
+  onNetworkMap: z.boolean().optional(),
   notes: z.string().max(10000).nullish(),
   status: DeviceStatusSchema.default('installed'),
   areaId: z.string().nullish(),
@@ -94,6 +111,10 @@ export const DeviceQuerySchema = z.object({
   duplicates: z.enum(['1', 'true']).optional(),
   /** Only devices with at least one connection (either end) of this type. */
   connectionType: z.string().max(100).optional(),
+  /** `1` = only general items (not on the Network map); `0` = only map devices. */
+  general: z.enum(['0', '1']).optional(),
+  /** Only devices whose warranty ends within this many days (expired ones excluded). */
+  warrantyWithinDays: z.coerce.number().int().min(0).max(3650).optional(),
 });
 export type DeviceQueryDto = z.infer<typeof DeviceQuerySchema>;
 

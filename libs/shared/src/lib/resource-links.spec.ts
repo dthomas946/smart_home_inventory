@@ -74,3 +74,21 @@ describe('buildResourceLinks', () => {
     }
   });
 });
+
+describe('buildResourceLinks — general items', () => {
+  it('gives tools generic parts searches instead of appliance parts houses', () => {
+    const links = buildResourceLinks({ brand: 'DeWalt', model: 'DCD771', category: 'tool', region: 'us' });
+    const labels = links.map((l) => l.label);
+    expect(labels).toContain('Web search: spare parts');
+    expect(labels).not.toContain('PartSelect');
+    expect(labels).toContain('Warranty & product registration');
+  });
+
+  it('keeps the US parts houses for lawn & garden equipment', () => {
+    const labels = buildResourceLinks({ brand: 'Toro', model: '21445', category: 'lawn_garden', region: 'us' }).map(
+      (l) => l.label
+    );
+    expect(labels).toContain('RepairClinic');
+    expect(labels).toContain('Web search: spare parts');
+  });
+});

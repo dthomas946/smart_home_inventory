@@ -44,6 +44,10 @@ enum DeviceCategory {
   fan
   air_handling_unit
   meter
+  tool
+  lawn_garden
+  household
+  vehicle
   other
 }
 
@@ -51,6 +55,7 @@ enum AttachmentKind {
   manual
   image
   invoice
+  warranty
   diagram
   plan
   other
@@ -132,6 +137,18 @@ model Device {
   purchaseCurrency   String?         @default("EUR")
   purchasedFrom      String?
   productUrl         String?
+  /// Link to the user manual / product guide (files go in attachments, kind=manual).
+  manualUrl          String?
+  /// Where it's kept within its area ("pegboard above the bench", "shed, left wall").
+  location           String?
+  warrantyExpires    DateTime?
+  /// Warranty registration / terms page (documents go in attachments, kind=warranty).
+  warrantyUrl        String?
+  /// Home Assistant sync, auto-link and live mesh data use this device. Off for
+  /// general items (tools, a lawnmower). The add-on never creates HA entities.
+  haLinked           Boolean         @default(true)
+  /// Shown on the Network map. Off for general items.
+  onNetworkMap       Boolean         @default(true)
   notes              String?
   status             DeviceStatus    @default(installed)
   areaId             String?
@@ -156,6 +173,7 @@ model Device {
   @@index([areaId])
   @@index([status])
   @@index([category])
+  @@index([onNetworkMap])
 }
 
 model Attachment {

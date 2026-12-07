@@ -179,7 +179,7 @@ export class MeshRoutesService {
     }
     for (const w of wifi) haIds.add(w.haId);
     const rows = await this.prisma.device.findMany({
-      where: { haDeviceId: { in: [...haIds] } },
+      where: { haDeviceId: { in: [...haIds] }, haLinked: true, onNetworkMap: true },
       select: { id: true, haDeviceId: true },
     });
     const inv = new Map(rows.map((r) => [r.haDeviceId as string, r.id]));
@@ -194,7 +194,7 @@ export class MeshRoutesService {
         ])
       );
       const withMacs = await this.prisma.device.findMany({
-        where: { haMacs: { not: null } },
+        where: { haMacs: { not: null }, haLinked: true, onNetworkMap: true },
         select: { id: true, haMacs: true },
       });
       const byMac = new Map<string, string>();
